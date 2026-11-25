@@ -87,17 +87,6 @@ export function ProjectCard({ project }: { project: SoftwareProject }) {
             {project.description}
           </p>
         </div>
-
-        <ul className="font-mono mt-4 flex flex-wrap gap-1.5 border-t border-ink/8 pt-3">
-          {project.stack.map((tech) => (
-            <li
-              key={tech}
-              className="rounded-md border border-ink/10 bg-bg/60 px-2 py-0.5 text-[11px] text-ink/70"
-            >
-              {tech}
-            </li>
-          ))}
-        </ul>
       </div>
     </Link>
   );

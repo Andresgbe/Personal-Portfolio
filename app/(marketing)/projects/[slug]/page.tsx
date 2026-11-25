@@ -71,10 +71,8 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
             <dd className="mt-2 text-sm text-ink/85">{project.role}</dd>
           </div>
           <div>
-            <dt className={META_LABEL}>Stack</dt>
-            <dd className="mt-2 text-sm text-ink/85">
-              {project.stack.join(" · ")}
-            </dd>
+            <dt className={META_LABEL}>Categoría</dt>
+            <dd className="mt-2 text-sm text-ink/85">{project.category}</dd>
           </div>
           {project.url && (
             <div>

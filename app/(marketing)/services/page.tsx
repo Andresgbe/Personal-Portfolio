@@ -9,12 +9,12 @@ const GUARANTEES = [
   {
     title: "Tecnología moderna y rápida",
     detail:
-      "Trabajamos con Next.js, TypeScript y Supabase para que tu sitio o sistema cargue rápido, sea seguro y pueda crecer contigo.",
+      "Trabajamos con las tecnologias mas nuevas y eficientes para que tu sitio o sistema cargue rápido, sea seguro y pueda crecer contigo.",
   },
   {
     title: "El proyecto es 100% tuyo",
     detail:
-      "Sin ataduras. Todo el código, dominio y base de datos queda bajo el control de tu negocio.",
+      "Sin ataduras. Todo el código, dominio y base de datos queda bajo el control de tu negocio si asi lo desea.",
   },
   {
     title: "Avances que puedes probar en vivo",

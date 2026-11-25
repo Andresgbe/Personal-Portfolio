@@ -28,21 +28,14 @@ export function AgencyBento() {
   return (
     <section className="relative py-20 sm:py-24">
       <div className="mx-auto w-full max-w-6xl px-6">
-        <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <p className="font-mono text-xs tracking-[0.16em] text-secondary uppercase">
-              Qué hacemos en AGM
-            </p>
-            <h2 className="font-display mt-2.5 text-3xl tracking-tight text-ink sm:text-4xl">
-              Software práctico, rápido y{" "}
-              <span className="text-secondary">hecho a tu medida</span>.
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-relaxed text-muted">
-            Nos enfocamos en resolver problemas reales de tu negocio: que te
-            encuentren online, que gestiones mejor tu operación y que no pierdas
-            tiempo en tareas repetitivas.
+        <div>
+          <p className="font-mono text-xs tracking-[0.16em] text-secondary uppercase">
+            Qué hacemos en AGM
           </p>
+          <h2 className="font-display mt-2.5 text-3xl tracking-tight text-ink sm:text-4xl">
+            Software práctico, rápido y{" "}
+            <span className="text-secondary">hecho a tu medida</span>.
+          </h2>
         </div>
 
         <div className="mt-12 grid gap-5 md:grid-cols-12">

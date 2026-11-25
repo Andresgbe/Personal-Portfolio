@@ -1,7 +1,14 @@
+import { CheckCircle2 } from "lucide-react";
 import { HillsBackground } from "@/components/sections/hills-background";
 import { HeroShowcase } from "@/components/sections/hero-showcase";
 import { ButtonLink } from "@/components/ui/buttons";
 import { getSiteSettings } from "@/lib/queries/site-settings";
+
+const TRUST_BENEFITS = [
+  "Precios accesibles",
+  "Pagos en cómodas cuotas",
+  "Equipo de profesionales",
+] as const;
 
 function highlightKeyword(text: string) {
   return text.split(/\*([^*]+)\*/g).map((chunk, index) =>
@@ -46,11 +53,17 @@ export async function Hero() {
               </ButtonLink>
             </div>
 
-            <div className="font-mono mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-ink/60">
-              <span>✓ Trato directo con nosotros</span>
-              <span>✓ Entregas que puedes ver funcionando</span>
-              <span>✓ Sin tecnicismos ni vueltas</span>
-            </div>
+            <ul className="font-mono mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs text-ink/75">
+              {TRUST_BENEFITS.map((benefit) => (
+                <li key={benefit} className="inline-flex items-center gap-2">
+                  <CheckCircle2
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-secondary"
+                  />
+                  <span>{benefit}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Columna derecha: Demostración visual e intuitiva */}

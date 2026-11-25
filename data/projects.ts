@@ -47,7 +47,7 @@ export const softwareProjects: SoftwareProject[] = [
     description:
       "Plataforma web médica con catálogo interactivo de exámenes clínicos, asistente virtual con Inteligencia Artificial para responder dudas de pacientes en tiempo real e integración con WhatsApp para agendar tomas de muestra.",
     role: "Diseño y desarrollo Full-Stack",
-    stack: ["Next.js", "React", "Tailwind CSS", "Asistente IA", "WhatsApp API"],
+    stack: [],
     color: "#0284c7",
     url: "https://laboratorioeislab.com",
     gallery: [
@@ -82,7 +82,7 @@ export const softwareProjects: SoftwareProject[] = [
     description:
       "Sistema web que reemplazó las hojas de cálculo con las que se administraba el centro comercial: locales, pagos de alquiler, servicios básicos, egresos, caja chica y manejo multimoneda, con roles de administrador y operadores.",
     role: "Diseño y desarrollo Full-Stack",
-    stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
+    stack: [],
     color: "#e8703a",
     gallery: [
       {
@@ -107,19 +107,36 @@ export const softwareProjects: SoftwareProject[] = [
     category: "Plataforma educativa",
     year: "2026",
     description:
-      "Plataforma institucional para escuela gastronómica: presentación de diplomados profesionales, talleres culinarios y sistema de admisión online para postulantes.",
+      "Plataforma institucional para el instituto de estudios superiores gastronómicos en alianza con la Universidad Monteávila: catálogo de programas, diplomados profesionales y sistema de admisión e información online.",
     role: "Diseño y desarrollo web",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    stack: [],
     color: "#d97706",
+    url: "https://caracasculinarycampus.com",
     gallery: [
       {
-        caption: "Catálogo de diplomados y talleres gastronómicos",
-        color: "#261a0c",
-        src: "/projects/culinary.svg",
+        caption: "Portada principal: admisiones abiertas y alianza académica",
+        color: "#0d1a42",
+        src: "/projects/ccc-hero.png",
       },
       {
-        caption: "Formulario de admisión e información de cursos",
-        color: "#140e06",
+        caption: "Diplomados y certificaciones: catálogo interactivo por área",
+        color: "#1f2438",
+        src: "/projects/ccc-programs.jpg",
+      },
+      {
+        caption: "Ficha académica de programa: modalidad, duración y postulación",
+        color: "#051656",
+        src: "/projects/ccc-course.png",
+      },
+      {
+        caption: "Nuestros eventos en acción: galería y servicios gastronómicos",
+        color: "#0d1a42",
+        src: "/projects/ccc-events.jpg",
+      },
+      {
+        caption: "Contacto, ubicación en campus y atención directa al postulante",
+        color: "#051656",
+        src: "/projects/ccc-contact.jpg",
       },
     ],
   },
@@ -127,26 +144,39 @@ export const softwareProjects: SoftwareProject[] = [
     kind: "software",
     slug: "lorenzo-broker",
     title: "Lorenzo Broker",
-    category: "Landing page",
+    category: "Plataforma de membresía & Academia",
     year: "2026",
     description:
-      "Landing de una comunidad de trading en español. El contenido — precio, plan, preguntas frecuentes, canales — se edita en vivo sobre la propia página desde una sesión con permisos, así que el cliente cambia lo que necesita sin tocar código ni esperar un deploy.",
-    role: "Diseño y desarrollo",
-    stack: ["Next.js", "Supabase Auth", "Edición en vivo", "Tailwind CSS"],
-    color: "#1b8a6b",
+      "Plataforma de membresía y academia para comunidad de inversión y trading en español: área privada de alumnos con cursos por niveles, clases en video, biblioteca de PDFs, suscripciones automatizadas y contenido editable en vivo.",
+    role: "Diseño y desarrollo Full-Stack",
+    stack: [],
+    color: "#00b09a",
+    url: "https://lorenzobroker.com",
     gallery: [
       {
-        caption: "Portada: la propuesta y el acceso a la comunidad",
+        caption: "Portada principal: video de bienvenida y acceso a la plataforma",
         color: "#0b261e",
-        src: "/projects/lorenzo.svg",
+        src: "/projects/lorenzo-cover.jpg",
       },
       {
-        caption: "Edición en vivo de precios, planes y preguntas frecuentes",
-        color: "#13634d",
+        caption: "Propuesta de valor y comunidad de inversión en español",
+        color: "#0b261e",
+        src: "/projects/lorenzo-hero.png",
       },
       {
-        caption: "Versión móvil optimizada para conversión",
+        caption: "Educación continua: catálogo de cursos, clases grabadas y biblioteca PDF",
+        color: "#112224",
+        src: "/projects/lorenzo-courses.png",
+      },
+      {
+        caption: "Ideas de inversión, reportes diarios de mercado y copytrading",
         color: "#0f262e",
+        src: "/projects/lorenzo-signals.png",
+      },
+      {
+        caption: "Planes de suscripción mensual y anual con acceso automatizado",
+        color: "#13634d",
+        src: "/projects/lorenzo-pricing.png",
       },
     ],
   },
@@ -159,7 +189,7 @@ export const softwareProjects: SoftwareProject[] = [
     description:
       "Plataforma que conecta al personal médico que necesita insumos con los centros de acopio y los voluntarios que pueden conseguirlos: roles, niveles de urgencia y seguimiento para que nadie duplique el esfuerzo. Avalada por la UCV, con más de 4.000 solicitudes procesadas.",
     role: "Diseño y desarrollo de plataforma",
-    stack: ["Next.js", "PostgreSQL", "Roles & Permisos", "Tailwind CSS"],
+    stack: [],
     color: "#0c6e62",
     gallery: [
       {
@@ -188,7 +218,7 @@ export const automations: Automation[] = [
     description:
       "Sistema autónomo que genera copys persuasivos, diseña carruseles y programa publicaciones en Instagram en los horarios de mayor impacto comercial.",
     role: "Generación de Contenido & Social Media IA",
-    stack: ["OpenAI / Gemini", "Instagram Graph API", "Generación Visual", "n8n"],
+    stack: [],
     icon: Sparkles,
     color: "#e8703a",
   },
@@ -200,7 +230,7 @@ export const automations: Automation[] = [
     description:
       "Módulo inteligente que analiza el historial de compras y hábitos del cliente para sugerir productos afines en tiempo real, aumentando el ticket promedio y la recurrencia.",
     role: "Inteligencia Predictiva & E-commerce",
-    stack: ["Algoritmos Predictivos", "Vector Embeddings", "Next.js / Supabase", "Cross-Selling"],
+    stack: [],
     icon: Bot,
     color: "#5ec2cc",
   },
@@ -212,7 +242,7 @@ export const automations: Automation[] = [
     description:
       "Sistema de reservas para consultorios, clínicas y salones que bloquea horarios en Google Calendar y envía recordatorios interactivos 24h y 2h antes, reduciendo las inasistencias drásticamente.",
     role: "Automatización de Operaciones",
-    stack: ["Google Calendar", "WhatsApp Cloud API", "n8n", "Gestión de Turnos"],
+    stack: [],
     icon: CalendarCheck,
     color: "#22c55e",
   },
@@ -224,7 +254,7 @@ export const automations: Automation[] = [
     description:
       "Disparador diario que consulta la tasa oficial al publicarse, recalcula miles de precios en Bolívares y actualiza en segundos la tienda web y catálogo de WhatsApp.",
     role: "Automatización Cloud & Finanzas",
-    stack: ["Python Worker", "API BCV", "Webhooks", "Catálogo Multicanal"],
+    stack: [],
     icon: TrendingUp,
     color: "#f59e0b",
   },
