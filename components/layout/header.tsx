@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles } from "lucide-react";
+import { GraduationCap, Sparkles } from "lucide-react";
 import { AgmLogo } from "@/components/ui/agm-logo";
 import { MotionToggle } from "@/components/ui/motion-toggle";
 
-// Each category is its own route (English paths); labels stay Spanish (page copy).
+// Each category is its own route (English/Spanish paths); labels stay Spanish (page copy).
 const NAV_LINKS = [
   { label: "Inicio", href: "/" },
   { label: "Servicios", href: "/services" },
   { label: "Proyectos & IA", href: "/projects" },
+  { label: "Academia", href: "/academia" },
   { label: "Nosotros", href: "/about" },
   { label: "Contacto", href: "/contact" },
 ];
@@ -53,8 +54,15 @@ export function Header() {
           })}
         </ul>
 
-        <div className="order-2 ml-auto flex items-center gap-3 lg:order-none lg:ml-0">
+        <div className="order-2 ml-auto flex items-center gap-2.5 lg:order-none lg:ml-0">
           <MotionToggle />
+          <Link
+            href="/estudiantes"
+            className="inline-flex items-center gap-1.5 rounded-full border border-secondary/35 bg-secondary/10 px-3 py-1.5 text-xs font-medium text-ink transition-all hover:border-secondary hover:bg-secondary/20"
+          >
+            <GraduationCap className="size-3.5 text-secondary" />
+            <span>Aula / Estudiantes</span>
+          </Link>
           <Link
             href="/contact"
             className="hidden items-center gap-1.5 rounded-full border border-primary/40 bg-primary/15 px-3.5 py-1.5 text-xs font-semibold text-ink transition-all hover:border-primary hover:bg-primary hover:text-bg sm:inline-flex"

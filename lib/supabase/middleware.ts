@@ -2,7 +2,21 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 const ADMIN_PREFIX = "/admin";
-const LOGIN_PATH = "/admin/login";
+const ADMIN_LOGIN_PATH = "/admin/login";
+const STUDENTS_PREFIX = "/estudiantes";
+const STUDENTS_AUTH_PATH = "/estudiantes/acceso";
+
+function isUserAdmin(user: {
+  email?: string;
+  app_metadata?: Record<string, unknown>;
+  user_metadata?: Record<string, unknown>;
+} | null): boolean {
+  if (!user) return false;
+  if (user.app_metadata?.role === "admin") return true;
+  // Backward compatibility: if user was not registered via student portal, treat as admin owner
+  if (user.user_metadata?.account_type !== "student") return true;
+  return false;
+}
 
 // Called from the root proxy.ts on every request. Refreshes the auth
 // cookie and gates /admin/* — this is the single source of truth for admin
@@ -37,17 +51,34 @@ export async function updateSession(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
   const isAdminRoute = path.startsWith(ADMIN_PREFIX);
-  const isLoginRoute = path === LOGIN_PATH;
+  const isAdminLoginRoute = path === ADMIN_LOGIN_PATH;
+  const isStudentRoute = path.startsWith(STUDENTS_PREFIX);
+  const isStudentAuthRoute = path.startsWith(STUDENTS_AUTH_PATH);
 
-  if (isAdminRoute && !isLoginRoute && !user) {
+  // 1. Protect /admin/*: must be authenticated AND admin
+  if (isAdminRoute && !isAdminLoginRoute) {
+    if (!user) {
+      const url = request.nextUrl.clone();
+      url.pathname = ADMIN_LOGIN_PATH;
+      return NextResponse.redirect(url);
+    }
+    if (!isUserAdmin(user)) {
+      const url = request.nextUrl.clone();
+      url.pathname = STUDENTS_PREFIX;
+      return NextResponse.redirect(url);
+    }
+  }
+
+  if (isAdminLoginRoute && user && isUserAdmin(user)) {
     const url = request.nextUrl.clone();
-    url.pathname = LOGIN_PATH;
+    url.pathname = ADMIN_PREFIX;
     return NextResponse.redirect(url);
   }
 
-  if (isLoginRoute && user) {
+  // 2. If a logged-in student visits /estudiantes/acceso, redirect straight to their aula
+  if (isStudentRoute && isStudentAuthRoute && user) {
     const url = request.nextUrl.clone();
-    url.pathname = ADMIN_PREFIX;
+    url.pathname = STUDENTS_PREFIX;
     return NextResponse.redirect(url);
   }
 
